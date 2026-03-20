@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Montserrat", sans-serif;
+  
+  --color-brand-navy: #1B2936;
+  --color-brand-gold: #C5A059;
+  --color-brand-gold-light: #D4B982;
+  --color-brand-offwhite: #F7F7F7;
+  --color-brand-dark: #0F1A21;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-white text-gray-800 selection:bg-brand-gold/20;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-6 lg:px-12;
+  }
+  
+  .btn-gold {
+    @apply bg-brand-gold hover:bg-brand-gold-light text-white font-medium py-3 px-8 transition-all duration-300 uppercase tracking-widest text-xs;
+  }
+  
+  .btn-navy {
+    @apply bg-brand-navy hover:bg-brand-dark text-white font-medium py-3 px-8 transition-all duration-300 uppercase tracking-widest text-xs;
+  }
+  
+  .nav-link {
+    @apply text-gray-700 hover:text-brand-gold transition-colors duration-200 text-[13px] font-medium uppercase tracking-widest px-4;
+  }
+
+  .section-subtitle {
+    @apply uppercase tracking-[0.2em] text-[11px] font-semibold text-brand-gold mb-4 inline-block relative before:content-[''] before:absolute before:-left-12 before:top-1/2 before:w-8 before:h-[1px] before:bg-brand-gold pl-4;
+  }
+}
+
+/* Animations */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fade-up 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.delay-100 { animation-delay: 0.2s; }
+.delay-200 { animation-delay: 0.4s; }
